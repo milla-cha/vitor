@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrigado por Todos os Momentos</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Arial", sans-serif;
+            color: #ffffff;
+            text-align: center;
+            background: url('fundo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden; /* ❗ agora só bloqueia a rolagem lateral */
+        }
+
+        /* camada escura */
+        .overlay {
+            background: rgba(0, 0, 0, 0.55);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            padding: 40px 20px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        video {
+            width: 90%;
+            max-width: 800px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .texto-final {
+            margin: 40px auto;
+            max-width: 800px;
+            padding: 20px;
+            font-size: 22px;
+            line-height: 1.8;
+        }
+
+        /* CHUVA */
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            bottom: 100%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CHUVA -->
+    <div class="rain"></div>
+
+    <div class="overlay">
+
+        <header>OBRIGADO POR TODOS OS MOMENTOS</header>
+
+        <video controls autoplay>
+            <source src="video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos.
+        </video>
+
+        <div class="texto-final">
+            Obrigado por cada momento que vivemos juntos.  
+            Tudo o que dividimos nesses meses foi uma dádiva que vou levar comigo para sempre.  
+            Amar você foi real, intenso e verdadeiro.  
+            <br><br>
+            Se um dia o seu coração permitir me perdoar e tentar de novo dividir a vida comigo,  
+            saiba que eu estarei aqui, de braços e coração abertos, esperando por você.  
+            <br><br>
+            Peço desculpas por toda a confusão, pela dor e por tudo o que te causei.  
+            Nunca foi falta de amor — foi falha humana.  
+            <br><br>
+            Mesmo assim, o que mais desejo é que você seja imensamente feliz, com ou sem mim.  
+            <br><br>
+            <strong>PS: eu ainda te amo.</strong>
+        </div>
+
+    </div>
+
+    <script>
+        // GERAR AS GOTAS DA CHUVA
+        const rain = document.querySelector('.rain');
+        const totalDrops = 120;
+
+        for (let i = 0; i < totalDrops; i++) {
+            const drop = document.createElement('div');
+            drop.classList.add('drop');
+
+            drop.style.left = Math.random() * 100 + "%";
+            drop.style.animationDuration = (0.5 + Math.random() * 1.5) + "s";
+            drop.style.animationDelay = Math.random() * 2 + "s";
+
+            rain.appendChild(drop);
+        }
+    </script>
+
+</body>
+</html>
+
+
